@@ -1,149 +1,94 @@
-# OptiMeal - Kişiselleştirilmiş Kalori, Makro & Mikro Besin Takip Sistemi
+# OptiMeal — Kişiselleştirilmiş Beslenme, Makro Optimizasyonu ve Karar Destek Sistemi
 
-OptiMeal; bireysel metabolizma verilerini (Mifflin-St Jeor BMR ve TDEE), fiziksel hedefleri, sağlık kısıtlamalarını (alerji ve kronik durumlar) ve aktivite düzeyini analiz ederek kullanıcıya özel günlük kalori, makro (protein, karbonhidrat, yağ, lif), mikro (A vitamini, C vitamini, kalsiyum, demir) ve su tüketim hedefleri sunan modern bir Full-Stack web uygulamasıdır.
+OptiMeal; bireysel metabolizma verilerini (Mifflin-St Jeor BMR ve TDEE), fiziksel hedefleri ve sağlık kısıtlamalarını (alerjiler ve kronik rahatsızlıklar) analiz ederek kişiye özel günlük kalori, makro (protein, karbonhidrat, yağ, lif), 12 vitamin/mineral (RDA) ve su hedefleri hesaplayan **Spring Boot + React Native (Expo Web & Mobil)** tabanlı bir Full-Stack uygulamadır.
 
 ---
 
-## 🚀 Hızlı Başlangıç (Tek Komutla Çalıştırma)
+## Öne Çıkan Özellikler
 
-### Windows Kullanıcıları:
-Proje ana dizinindeki `start.bat` dosyasını çift tıklayarak veya komut satırından çalıştırabilirsiniz:
-```cmd
-start.bat
-```
-Bu betik:
-1. Spring Boot backend servisini (Port 8080) ayağa kaldırır.
-2. Expo Metro Bundler servisini başlatır ve terminalde QR kodunu üretir.
-3. Telefonunuzdaki **Expo Go** uygulaması ile QR kodu tarayarak uygulamayı anında açabilirsiniz!
+- **Kişiselleştirilmiş Metabolik Planlama (Onboarding):** Yaş, boy, kilo, cinsiyet, hedef (kilo verme, kas kazanma / yağ yakımı, koruma, kilo alma), tempo ve aktivite profiline göre BMR, TDEE, makro, lif, su ve tahmini hedef tarihi hesaplaması.
+- **1092 Besinlik Türk Mutfağı & Sporcu Kataloğu:** 10 kategoride `PUBLISHED` (300 aktif besin) ve `CATALOG` (792 yönetici havuzu besini) ayrımıyla sunulan zengin besin veritabanı; gramaj ve porsiyon bazlı anlık ölçekleme.
+- **Dinamik Öğün Kategorileri:** Varsayılan 4 öğüne ek olarak kullanıcıya özel öğün kategorileri ekleme, sıralama, yeniden adlandırma ve geçmişi koruyan soft-delete desteği.
+- **Akıllı Karar Destek Motorları:**
+  - **Önerilenler (`GET /api/recommendations/daily`):** Günlük kalan kalori ve makro açığına göre alerjen/kronik filtreli akıllı besin önerileri.
+  - **Akıllı Öğün Tamamlayıcı (`Smart Combo`):** Kalan makro açığını 2–3 uyumlu besin kombinasyonuyla tek dokunuşta tamamlar.
+  - **Bunun Yerine Ne Yesem? (`Smart Swap`):** Seçilen besin için mutfak rolüne uygun, daha sağlıklı alternatifler ve salt-okunur besin inceleme ekranı.
+  - **Sağlık Koruma (`HealthGuardService`):** Laktoz, gluten, yumurta, kuruyemiş, soya, susam, deniz ürünleri alerjenleri ve diyabet, hipertansiyon, kolesterol, çölyak, böbrek hassasiyeti uyarıları.
+- **Günlük Beslenme Skoru & Beslenme Koçu:** 0–100 puanlama (Kalori Uyumu, Makro Dengesi, Kalite ve Lif, Hidrasyon), belirgin limit aşımı uyarıları, mikro besin destek önerileri ve tek tıkla incelenebilir besin çipleri.
+- **Haftalık Analiz & Calorie Banking (Kalori Telafisi):** Pazartesi–Pazar takvim haftası bazında 7 günlük performans, kilo geçmişi grafiği ve önceki günlerin sapmasını kalan günlere dağıtan güvenlik tabanlı (BMR / min 1200–1500 kcal) telafi modu.
+- **Aydınlık / Karanlık Tema & Çoklu Platform:** Web (`460px` mobil çerçeve) ve iOS/Android (Expo Go) uyumlu, tam tema destekli arayüz.
 
-### Manuel veya Ayrı Ayrı Çalıştırma:
+---
 
-#### 1. Backend:
+## Kurulum ve Çalıştırma
+
+### Gereksinimler
+- **Java 21** (Backend için; Maven Wrapper `mvnw` / `mvnw.cmd` proje içinde hazırdır)
+- **Node.js 18+** ve **npm** (Frontend için)
+
+### 1. Backend'i Çalıştırma (Spring Boot 3.3.4)
 ```bash
 cd backend
-java -jar target/optimeal-backend-0.0.1-SNAPSHOT.jar
-# Veya kaynak koddan çalıştırmak için:
-# .\mvnw.cmd spring-boot:run   (Windows)
-# ./mvnw spring-boot:run        (Linux/macOS)
-```
-Backend `http://localhost:8080` adresinde çalışır.
 
-#### 2. Mobil Uygulama (Frontend - React Native Expo):
+# Windows:
+.\mvnw.cmd spring-boot:run
+
+# macOS / Linux:
+./mvnw spring-boot:run
+```
+Backend `http://localhost:8080` adresinde başlar. İlk açılışta gömülü H2 veritabanı (`./data/optimeal`) otomatik oluşturulur, 1092 besinlik katalog yüklenir ve sunuma hazır 7 günlük demo verileri eklenir.
+
+- **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+- **H2 Veritabanı Konsolu:** `http://localhost:8080/h2-console` (`jdbc:h2:file:./data/optimeal`, kullanıcı: `sa`, parola boş)
+
+### 2. Frontend'i Çalıştırma (Expo Web & Mobil)
 ```bash
 cd frontend
+npm install
 npx expo start
 ```
-Terminalde çıkan QR kodu telefonunuzdaki **Expo Go** uygulaması ile taratınız:
-- **Android:** Expo Go uygulamasını açıp "Scan QR code" butonuna dokunun.
-- **iOS:** Standart Kamera uygulamasını açıp QR koduna odaklanın ve "Expo Go ile Aç" bildirimine dokunun.
+- **Web tarayıcıda açmak için:** Terminalde `w` tuşuna basın veya `npx expo start --web` çalıştırın (`http://localhost:8081`).
+- **Telefonda (Expo Go) açmak için:** Bilgisayar ve telefon aynı Wi-Fi ağındayken terminaldeki QR kodu okutun; giriş veya profil ekranındaki **API Ayarları** üzerinden yerel IP adresinizi (`http://<BILGISAYAR_IP>:8080/api`) test edip kaydedebilirsiniz.
 
 ---
 
-## 📱 Yerel Ağ (Wi-Fi) ve Fiziksel Telefon Bağlantısı
+## Hazır Demo Hesaplar
 
-Fiziksel cihazınızın bilgisayardaki Spring Boot backend'e erişebilmesi için:
-1. Telefonunuz ve bilgisayarınız **aynı Wi-Fi ağına** bağlı olmalıdır.
-2. Mobil uygulama ilk açıldığında otomatik olarak bilgisayarınızın yerel IP adresine (`http://<PC_IP>:8080/api`) bağlanacak şekilde yapılandırılmıştır.
-3. Giriş ekranındaki veya Profil ekranındaki **"⚙️ API IP Ayarları"** butonuna dokunarak sunucu adresini anında test edebilir (Ping Test) ve değiştirebilirsiniz. Değişiklikler telefonun hafızasına (`AsyncStorage`) kaydedilir.
+Uygulama ilk başlatıldığında `DataInitializer` tarafından otomatik oluşturulur; giriş ekranındaki tek dokunuşlu demo butonlarıyla da kullanılabilir:
 
----
-
-## 🔑 Hazır Demo Hesaplar (Data Seeding)
-
-Uygulama ilk açıldığında `DataInitializer` ile aşağıdaki hesaplar ve 22'den fazla besin veritabanına otomatik yüklenir. Giriş ekranındaki **"⚡ Demo Kullanıcı Girişi"** veya **"👑 Demo Yönetici Girişi"** butonları ile şifre yazmadan tek dokunuşla test edebilirsiniz:
-
-| Rol | E-Posta | Parola | Açıklama |
+| Rol | E-Posta | Parola | Profil Özeti |
 |---|---|---|---|
-| **Standart Kullanıcı** | `user@optimeal.com` | `user123` | Örnek profil, makro hedefleri ve laktoz alerjisi tanımlı hazır kullanıcı |
-| **Yönetici (Admin)** | `admin@optimeal.com` | `admin123` | Besin ekleme/güncelleme/silme yetkisine sahip yönetici hesabı |
+| **Demo Kullanıcı** | `demo@optimeal.com` *(veya `user@optimeal.com`)* | `demo123` *(veya `user123`)* | Yağ yakımı hedefi, `LAKTOZ` alerjisi, Calorie Banking açık, 7 günlük laktozsuz menü & 4 haftalık kilo geçmişi |
+| **Demo Yönetici** | `admin@optimeal.com` | `admin123` | Hacim kazanma (Bulk) hedefi, `YUKSEK_TANSIYON` sağlık profili, özel `Antrenman Sonrası` öğün kategorisi & admin katalog yönetimi |
 
 ---
 
-## 🛠️ Mimari ve Teknoloji Yığını
+## Mimari ve Teknoloji Yığını
 
-- **Backend:** Java 21, Spring Boot 3.3.4
-  - **Güvenlik:** Spring Security 6 & JWT (io.jsonwebtoken / JJWT 0.12.5), BCrypt parola şifreleme
-  - **Veritabanı:** Spring Data JPA, Hibernate ORM
-  - **Veritabanı Profilleri:**
-    - `dev` profili: Sıfır harici kurulum için gömülü/dosya tabanlı H2 Database (`./data/optimeal`). H2 Web Konsolu: `http://localhost:8080/h2-console`
-    - `prod` profili: PostgreSQL bağlantı konfigürasyonu (`application-prod.properties`)
-- **Frontend (Mobil):** React Native (Expo SDK 51)
-  - **Navigasyon:** React Navigation 6 (Native Stack + Bottom Tabs)
-  - **İkonlar:** Expo Vector Icons (Ionicons)
-  - **Durum & Saklama:** React Context API + `@react-native-async-storage/async-storage`
-  - **HTTP:** Axios (JWT Interceptor, dinamik Base URL yönetimi)
-- **Mimari Deseni:** Controller -> Service -> Repository -> Entity katmanlı REST mimarisi.
+- **Backend:** Java 21, Spring Boot 3.3.4, Spring Security 6 + JWT (`JJWT`), Spring Data JPA / Hibernate, H2 (Dev) & PostgreSQL (Prod profili), Springdoc OpenAPI (Swagger)
+- **Frontend:** React Native 0.74.5, Expo SDK 51 (`~51.0.28`), React Navigation 6 (Native Stack + Bottom Tabs), Axios, AsyncStorage, `@expo/vector-icons`
 
 ---
 
-## 🧮 Hesaplama Formülleri & İş Mantığı
+## REST API Uç Noktaları
 
-Backend `UserProfileService` sınıfında şu kurallar işletilmektedir:
-
-1. **BMR (Mifflin-St Jeor Formülü):**
-   - **Erkek:** `(10 × kilo) + (6.25 × boy) - (5 × yaş) + 5`
-   - **Kadın:** `(10 × kilo) + (6.25 × boy) - (5 × yaş) - 161`
-2. **TDEE (Aktivite Katsayısı):**
-   - Egzersiz sıklığı (Hareketsiz: 1.20, 1-2 Gün: 1.35, 3-5 Gün: 1.55, 6-7 Gün: 1.75) ve egzersiz yoğunluğu matrisine göre katsayı 1.20 ile 1.90 arasında belirlenir.
-   - `TDEE = BMR × Katsayı`
-3. **Hedef Kalori:**
-   - `LOSE_WEIGHT`: Hıza göre SLOW (-300 kcal), BALANCED (-500 kcal), AGGRESSIVE (-750 kcal)
-   - `BUILD_MUSCLE_LOSE_FAT`: TDEE - 200 kcal
-   - `MAINTAIN_HEALTHY`: TDEE
-   - `GAIN_WEIGHT`: TDEE + 400 kcal
-   - Güvenlik sınırı: Kadınlar için min 1200 kcal, Erkekler için min 1500 kcal.
-4. **Makro & Lif Dağılımı:**
-   - **Protein:** Kilo başına 1.6g - 2.2g (Kas yapımında 2.2g/kg, kilo vermede 2.0g/kg, kilo almada 1.8g/kg, korumada 1.6g/kg).
-   - **Yağ:** Günlük kalori ihtiyacının %25'i (`(Hedef Kalori × 0.25) / 9`).
-   - **Karbonhidrat:** Kalan kalorinin tamamı (`(Hedef Kalori - Protein kcal - Yağ kcal) / 4`).
-   - **Lif:** Her 1000 kcal için en az 14g lif (`(Hedef Kalori / 1000) × 14`).
-5. **Tahmini Hedefe Ulaşma Tarihi (Target Date):**
-   - 1 kg yağ kaybı/kazancı ≈ 7700 kcal.
-   - `Gereken Gün = (|Mevcut Kilo - Hedef Kilo| × 7700) / Günlük Kalori Açığı veya Fazlası`.
-   - Bugüne hesaplanan gün sayısı eklenerek hedef tarih dinamik belirlenir ("18 Ağustos 2026 tarihinde hedefine varacaksın!").
-6. **Günlük Su Hedefi:**
-   - `Su (ml) = (Kilo × 35) + Egzersiz Yoğunluğu Ek Payı (250ml - 750ml)`.
+- **Kimlik Doğrulama (`/api/auth`):** `POST /register`, `POST /login`, `GET /me`
+- **Profil & Kilo Geçmişi (`/api/profile`):** `POST /onboarding`, `GET /`, `PUT /`, `GET /weight-history`, `POST /weight-log`
+- **Dinamik Öğün Kategorileri (`/api/meal-categories`):** `GET /`, `POST /`, `PUT /{id}`, `PUT /reorder`, `DELETE /{id}`
+- **Günlük Öğünler & Akıllı Tamamlayıcı (`/api/meals`):** `GET /daily`, `POST /items`, `POST /items/batch`, `PUT /items/{itemId}`, `DELETE /items/{id}`, `POST /copy-yesterday`, `GET /smart-combo`
+- **Besin Kataloğu, İnceleme & Swap (`/api/foods`):** `GET /search`, `GET /recommended`, `GET /favorites`, `POST /{id}/favorite`, `DELETE /{id}/favorite`, `GET /{id}/alternatives`, `GET /{id}/inspect`, `GET /`, `GET /{id}`
+- **Öneri Motoru (`/api/recommendations`):** `GET /daily`
+- **Analitik & Kalori Telafisi (`/api/analytics`):** `GET /daily-score`, `GET /weekly`, `GET /calorie-banking`, `PATCH /calorie-banking/toggle`
+- **Su Takibi (`/api/water`):** `GET /`, `POST /add`, `POST /remove`
+- **Yönetici Katalog Yönetimi (`/api/admin/foods`, `ADMIN` rolü):** `GET /`, `GET /catalog`, `GET /{id}`, `POST /`, `PUT /{id}`, `PATCH /{id}/publish`, `PATCH /{id}/unpublish`, `POST /publish-batch`, `DELETE /{id}`
 
 ---
 
-## 📡 REST API Uç Noktaları
+## Testleri Çalıştırma
 
-### Kimlik Doğrulama (Auth)
-- `POST /api/auth/register` : Yeni kullanıcı kaydı
-- `POST /api/auth/login` : Giriş ve JWT Token dönüşü
-- `GET /api/auth/me` : Aktif kullanıcı bilgisi
-
-### Profil & Onboarding
-- `POST /api/profile/onboarding` : 5 adımlı sihirbaz verilerinin kaydedilmesi ve metabolik hedeflerin hesaplanması
-- `GET /api/profile` : Kullanıcının güncel profili, BMR, TDEE, kalori, makro ve hedef tarihi
-- `PUT /api/profile` : Fiziksel verileri veya hedefi güncelleme (hedefler anında yeniden hesaplanır)
-
-### Günlük Takip & Öğünler
-- `GET /api/meals/daily?date=YYYY-MM-DD` : Belirtilen günün 4 öğünü (Kahvaltı, Öğle, Akşam, Ara Öğün), alınan toplamlar ve hedefler
-- `POST /api/meals/items` : Öğüne besin ekleme (porsiyon / gramaj desteği)
-- `DELETE /api/meals/items/{id}` : Öğünden besin çıkarma
-
-### Su Takibi
-- `POST /api/water/add` : 1 bardak (+250 ml) ekleme
-- `POST /api/water/remove` : 1 bardak (-250 ml) çıkarma
-- `GET /api/water?date=YYYY-MM-DD` : Günlük su durumu
-
-### Besin Kütüphanesi
-- `GET /api/foods/search?q={query}` : Canlı besin ve yemek araması
-- `GET /api/foods/recommended` : Tavsiye edilen temel besinler
-- `GET /api/foods` : Tüm besin listesi
-
-### Admin Yönetimi (`ADMIN` Rolü Zorunlu)
-- `POST /api/admin/foods` : Tekil veya kompozit ev yemeği ekleme
-- `PUT /api/admin/foods/{id}` : Yemek güncelleme
-- `DELETE /api/admin/foods/{id}` : Yemek silme
-
----
-
-## 🌟 Öne Çıkan Mobil Uygulama (React Native Expo) Özellikleri
-
-1. **Adım Adım Onboarding Sihirbazı (Wizard):** Vücut ölçüleri, hedefler, alerji seçimleri ve yaşam tarzı girdileri ardından hedef kutlama ve makro sonuç ekranı.
-2. **Canlı Alerji Uyarısı:** Kullanıcının sağlık profilinde laktoz, gluten, fıstık vb. alerjisi varsa ve bu alerjeni içeren bir besin seçerse modal üzerinde kırmızı ikaz banner'ı (`⚠️ DİKKAT: Bu besin profilinizdeki [Alerjen] alerjinizle uyuşmaktadır!`).
-3. **Akıllı Porsiyon Hesaplayıcı:** Küçük (0.75x), Orta (1.0x), Büyük (1.5x), Standart Porsiyon veya serbest gramaj girişi ile canlı kalori, makro ve mikro besin önizlemesi.
-4. **İnteraktif Su Takibi:** Hedeflenen litreye göre dinamik bardak simgeleri, animasyonlu dolum ve tek tıkla tüketim kaydı.
-5. **Admin Paneli:** Kompozit ev yemekleri (Kuru Fasulye, Karnıyarık vb.) ve tekil besinler için lif, vitamin ve alerjen tanımlı yönetim arayüzü.
+Backend entegrasyon ve algoritma test paketini çalıştırmak için:
+```bash
+cd backend
+.\mvnw.cmd clean test
+```
+Testler bellek içi H2 veritabanında (`create-drop`) izole olarak çalışır.
