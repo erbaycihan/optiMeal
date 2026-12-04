@@ -24,7 +24,7 @@ OptiMeal; bireysel metabolizma verilerini (Mifflin-St Jeor BMR ve TDEE), fizikse
   - **Sağlık Koruma (`HealthGuardService`):** Laktoz, gluten, yumurta, kuruyemiş, soya, susam, deniz ürünleri alerjenleri ve diyabet, hipertansiyon, kolesterol, çölyak, böbrek hassasiyeti uyarıları.
 - **Günlük Beslenme Skoru & Beslenme Koçu:** 0–100 puanlama (Kalori Uyumu, Makro Dengesi, Kalite ve Lif, Hidrasyon), belirgin limit aşımı uyarıları, mikro besin destek önerileri ve tek tıkla incelenebilir besin çipleri.
 - **Haftalık Analiz & Calorie Banking (Kalori Telafisi):** Pazartesi–Pazar takvim haftası bazında 7 günlük performans, kilo geçmişi grafiği ve önceki günlerin sapmasını kalan günlere dağıtan güvenlik tabanlı (BMR / min 1200–1500 kcal) telafi modu.
-- **Aydınlık / Karanlık Tema & Çoklu Platform:** Web (`460px` mobil çerçeve) ve iOS/Android (Expo Go) uyumlu, tam tema destekli arayüz.
+- **Çoklu Platform Desteği:** Web tarayıcı (`460px` mobil görünüm çerçevesi) ve iOS / Android (Expo Go) üzerinde tek kod tabanıyla çalışır.
 
 ---
 
