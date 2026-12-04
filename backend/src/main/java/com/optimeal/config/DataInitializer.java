@@ -256,7 +256,6 @@ public class DataInitializer implements CommandLineRunner {
                 totalCount, publishedCount, catalogCount
         );
         logger.info(summaryMsg);
-        System.out.println(summaryMsg);
     }
 
     private boolean needsMicronutrientBackfill(Food existing, FoodSeedDto dto) {
@@ -886,15 +885,11 @@ public class DataInitializer implements CommandLineRunner {
             }
             pastShift = (plan.pastSurplusKcal() - rawSum) / (double) todayIndex;
         }
-        double minDay = Double.MAX_VALUE;
-        double maxDay = 0.0;
         for (int d = 0; d < todayIndex; d++) {
             double target = plan.pastSurplusKcal() != null
                     ? Math.round(baseKcal + FAT_LOSS_PAST_PATTERN[d] + pastShift)
                     : baseKcal + plan.dailyKcalDeltas()[d];
-            double kcal = persistDay(user, monday.plusDays(d), plan.weekMenus().get(d), foods, plan.lactoseFree(), target, null);
-            minDay = Math.min(minDay, kcal);
-            maxDay = Math.max(maxDay, kcal);
+            persistDay(user, monday.plusDays(d), plan.weekMenus().get(d), foods, plan.lactoseFree(), target, null);
         }
 
         // 2) Bugün: geçmiş günler kaydedildikten sonra gerçek etkin hedef (Calorie Banking dahil) servis üzerinden okunur.
@@ -903,25 +898,12 @@ public class DataInitializer implements CommandLineRunner {
         List<ResolvedItem> todayItems = calibrate(plan.todayMenu(), foods, plan.lactoseFree(),
                 effectiveTarget - plan.todayRemainingKcal(), todayProteinTarget);
         persistResolvedDay(user, today, todayItems);
-        double todayKcal = sumKcal(todayItems);
-        double todayProtein = sumProtein(todayItems);
 
         // 3) Bugünden sonraki günler (haftanın tamamı dolu görünsün diye planlanmış menüler).
         for (int d = todayIndex + 1; d < 7; d++) {
-            double kcal = persistDay(user, monday.plusDays(d), plan.weekMenus().get(d), foods, plan.lactoseFree(),
+            persistDay(user, monday.plusDays(d), plan.weekMenus().get(d), foods, plan.lactoseFree(),
                     baseKcal + plan.dailyKcalDeltas()[d], null);
-            minDay = Math.min(minDay, kcal);
-            maxDay = Math.max(maxDay, kcal);
         }
-
-        String msg = String.format(Locale.ROOT,
-                "[DataInitializer] Sunum verisi (%s) -> %s | Hedef: %d kcal / %.1f g protein | Diğer 6 gün: %.0f-%.0f kcal | "
-                        + "Bugün: %.0f kcal tüketildi, etkin hedef %d kcal, kalan %.0f kcal / %.1f g protein",
-                plan.label(), user.getEmail(), baseKcal, baseProtein,
-                minDay == Double.MAX_VALUE ? 0.0 : minDay, maxDay,
-                todayKcal, effectiveTarget, effectiveTarget - todayKcal, baseProtein - todayProtein);
-        logger.info(msg);
-        System.out.println(msg);
     }
 
     private double persistDay(User user, LocalDate date, List<SeedItem> menu, Map<String, Food> foods,

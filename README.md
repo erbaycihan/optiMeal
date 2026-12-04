@@ -4,6 +4,14 @@ OptiMeal; bireysel metabolizma verilerini (Mifflin-St Jeor BMR ve TDEE), fizikse
 
 ---
 
+## Ekran Görüntüleri
+
+| Günlük Takip | Beslenme Skoru & Koç | Akıllı Tamamlayıcı | Haftalık Analiz & Telafi | Profil & Metabolizma |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-gunluk-takip.png" width="165" alt="Günlük Takip" /> | <img src="docs/screenshots/02-beslenme-skoru-koc.png" width="165" alt="Beslenme Skoru ve Koç" /> | <img src="docs/screenshots/03-akilli-tamamlayici.png" width="165" alt="Akıllı Öğün Tamamlayıcı" /> | <img src="docs/screenshots/04-haftalik-analiz.png" width="165" alt="Haftalık Analiz ve Telafi" /> | <img src="docs/screenshots/05-profil-metabolizma.png" width="165" alt="Profil ve Metabolizma" /> |
+
+---
+
 ## Öne Çıkan Özellikler
 
 - **Kişiselleştirilmiş Metabolik Planlama (Onboarding):** Yaş, boy, kilo, cinsiyet, hedef (kilo verme, kas kazanma / yağ yakımı, koruma, kilo alma), tempo ve aktivite profiline göre BMR, TDEE, makro, lif, su ve tahmini hedef tarihi hesaplaması.
